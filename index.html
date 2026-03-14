@@ -70,6 +70,13 @@ select option{background:#0e1318}
 .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--txt2)}.btn.ghost:hover{background:var(--hover)}
 .btn.red{background:#6b1818}.btn.red:hover{background:#8b2020}
 .btn.teal{background:#0e2820;border:1px solid #1a4830;color:#4ebd72;font-size:.71rem}.btn.teal:hover{background:#112e24}
+.proxy-row{display:flex;align-items:center;gap:6px;background:#060e0a;border:1px solid #1a3a22;border-radius:7px;padding:5px 8px;margin-top:2px}
+.proxy-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0;transition:background .3s}
+.proxy-dot.ok{background:var(--ok)}.proxy-dot.err{background:#c0392b}
+.proxy-inp{flex:1;background:none;border:none;color:var(--txt);font-family:var(--font);font-size:.75rem;outline:none;min-width:0}
+.proxy-inp::placeholder{color:var(--muted)}
+.proxy-clr{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:0 2px;line-height:1}
+.proxy-clr:hover{color:var(--errt)}
 .filebtn{display:block;background:#060a0d;border:1px dashed var(--border);border-radius:7px;color:var(--txt2);font-size:.75rem;padding:8px 10px;cursor:pointer;text-align:center;transition:all .18s}
 .filebtn:hover{border-color:var(--accent);color:var(--txt);background:var(--ah)}
 #fi{display:none}
@@ -78,6 +85,35 @@ select option{background:#0e1318}
 #notice code{background:#0a130c;border:1px solid #142518;border-radius:3px;padding:1px 4px;font-size:.66rem}
 #errbox{display:none;margin:8px 12px 0;padding:8px 12px;background:var(--err);border:1px solid #5a1a1a;border-radius:7px;color:var(--errt);font-size:.74rem;line-height:1.5;animation:fadeup .2s;flex-shrink:0}
 #stkstat{display:none;padding:7px 12px;font-size:.74rem;color:var(--txt2);border-bottom:1px solid var(--border)}
+
+/* FREE TV BROWSER */
+#free-grid{padding:8px 0}
+.fcat{padding:6px 14px 2px;font-size:.58rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);border-top:1px solid var(--border);margin-top:4px}
+.fcat:first-child{border-top:none;margin-top:0}
+.fch{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;border-left:3px solid transparent;transition:background .1s}
+.fch:hover{background:var(--hover)}.fch.sel{background:var(--sel);border-left-color:var(--selb)}
+.fch-logo{width:38px;height:38px;border-radius:8px;flex-shrink:0;overflow:hidden;background:#102030;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:var(--txt2)}
+.fch-logo img{width:100%;height:100%;object-fit:contain;background:#0a1520}
+.fch-info{flex:1;min-width:0}
+.fch-name{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fch-meta{font-size:.62rem;color:var(--muted);margin-top:1px}
+.fbadge{font-size:.55rem;padding:1px 5px;border-radius:3px;font-weight:700;display:inline-block;background:#0d2010;color:#4ebd72;margin-right:3px}
+.fno{padding:24px 16px;text-align:center;color:var(--muted);font-size:.8rem}
+/* SETTINGS BAR */
+#setbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap}
+#setbar .slbl{font-size:.6rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap}
+.seg{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;flex-shrink:0}
+.seg button{background:none;border:none;border-right:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.65rem;font-weight:700;padding:4px 9px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent);color:#fff}
+.seg button:hover:not(.on){background:var(--hover);color:var(--txt)}
+#vlctoggle{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;padding:3px 0}
+#vlctoggle .vtxt{font-size:.65rem;font-weight:700;color:var(--muted);transition:color .15s}
+#vlctoggle.on .vtxt{color:#6dda6d}
+.vtogbox{width:30px;height:16px;border-radius:8px;background:var(--border);position:relative;transition:background .2s;flex-shrink:0}
+#vlctoggle.on .vtogbox{background:#2d6a2d}
+.vtogbox::after{content:'';position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .2s}
+#vlctoggle.on .vtogbox::after{left:16px}
 
 /* SEARCH */
 #srchwrap{padding:8px 12px;border-bottom:1px solid var(--border);flex-shrink:0;position:relative}
@@ -275,6 +311,7 @@ select option{background:#0e1318}
       <button class="tab" data-tab="m3u">M3U</button>
       <button class="tab" data-tab="xtream">Xtream</button>
       <button class="tab on" data-tab="stk">Stalker</button>
+      <button class="tab" data-tab="free">&#x1F310; Free TV</button>
     </div>
 
     <div id="inp">
@@ -335,6 +372,18 @@ select option{background:#0e1318}
           <input type="text" id="stkmac" placeholder="00:1A:79:XX:XX:XX" maxlength="17" value="00:1A:79:07:07:43" autocomplete="off"/>
         </div>
         <div class="row">
+          <span class="lbl">Stream Proxy <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#3d6650">(optional — for playback)</span></span>
+          <div class="proxy-row">
+            <div class="proxy-dot" id="proxydot"></div>
+            <input class="proxy-inp" id="stkproxy" type="url" placeholder="http://your-proxy:8888/proxy?url=" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"/>
+            <button class="proxy-clr" id="proxyclr" title="Clear">✕</button>
+          </div>
+          <div style="font-size:.62rem;color:var(--muted);margin-top:3px;line-height:1.5">
+            Proxy URL is prepended to stream URLs. Example:<br>
+            <code style="color:#4ebd72;font-size:.6rem">http://myproxy:8888/proxy?url=</code>
+          </div>
+        </div>
+        <div class="row">
           <button class="btn" id="stkbtn" style="width:100%">TRY CONNECT</button>
         </div>
         <div class="row">
@@ -346,10 +395,37 @@ select option{background:#0e1318}
         </div>
         <div id="stkstat"></div>
       </div>
+
+      <div id="pane-free" class="pane">
+        <div class="row">
+          <span class="lbl">Country</span>
+          <div class="frow">
+            <select id="free-country" style="flex:1">
+              <option value="">Loading countries…</option>
+            </select>
+            <button class="btn" id="free-load" style="flex-shrink:0">Browse</button>
+          </div>
+        </div>
+        <div id="free-status" style="font-size:.7rem;color:var(--muted);padding:2px 0;display:none"></div>
+      </div>
     </div>
 
     <div id="notice">&#x26A0; <strong>Open as local file</strong> (<code>file://</code>) for streams to work.</div>
     <div id="errbox"></div>
+
+    <div id="setbar">
+      <span class="slbl">Quality</span>
+      <div class="seg" id="qseg">
+        <button data-q="low" title="Low quality — fastest start, least buffering">Low</button>
+        <button data-q="auto" class="on" title="Auto — adapts to your network speed">Auto</button>
+        <button data-q="high" title="High quality — best picture, more buffering">High</button>
+      </div>
+      <div style="flex:1"></div>
+      <div id="vlctoggle" title="VLC Mode: download .m3u and open in VLC instead of playing in browser">
+        <div class="vtogbox"></div>
+        <span class="vtxt">VLC Mode</span>
+      </div>
+    </div>
 
     <div id="srchwrap">
       <input type="text" id="srch" placeholder="Search channels..." autocomplete="off"/>
@@ -454,6 +530,9 @@ let allChannels=[], filtered=[], selIdx=-1;
 let hlsInst=null, playProm=null, currentCh=null;
 let searchTimer=null, audioCheckTimer=null, audioCheckCount=0;
 let bufferStallCount=0, bufferStallTimer=null;
+let qualityPref='auto'; // 'low' | 'auto' | 'high'
+let vlcMode=false;      // if true, clicking a channel downloads .m3u for VLC
+let stkProxy='';        // custom stream proxy URL prefix for Stalker streams
 
 // ── DOM ───────────────────────────────────────────────────────────────────────
 const G = id => document.getElementById(id);
@@ -620,7 +699,15 @@ function renderList(){
 
 function selectCh(i){
   if(i<0||i>=filtered.length) return;
-  selIdx=i; renderList(); playCh(filtered[i]); updatePeek();
+  selIdx=i; renderList(); updatePeek();
+  const ch=filtered[i];
+  if(vlcMode){
+    // VLC mode: download .m3u instead of playing in browser
+    const url=ch._cmd?(ch._cmd.replace(/^(ffrt|auto)\s+/i,'').trim()||ch.url):ch.url;
+    openInVLC(url, ch.name);
+    return;
+  }
+  playCh(ch);
 }
 
 // ── HLS CONFIG ────────────────────────────────────────────────────────────────
@@ -628,14 +715,27 @@ function isSafari(){ return /^((?!chrome|android).)*safari/i.test(navigator.user
 
 const HLS_CONFIG={
   enableWorker:true,
-  maxBufferLength:8, maxMaxBufferLength:30,
-  maxBufferSize:20*1000*1000, maxBufferHole:0.5,
-  manifestLoadingTimeOut:8000, manifestLoadingMaxRetry:1, manifestLoadingRetryDelay:500,
-  levelLoadingTimeOut:8000, levelLoadingMaxRetry:1,
-  fragLoadingTimeOut:8000, fragLoadingMaxRetry:2,
-  startLevel:-1, abrEwmaDefaultEstimate:1000000,
-  liveBackBufferLength:10, liveSyncDurationCount:2, liveMaxLatencyDurationCount:5,
+  // Buffer: keep small for live IPTV — faster start, less wait
+  maxBufferLength:4,           // only buffer 4s ahead (was 8)
+  maxMaxBufferLength:12,       // hard cap 12s (was 30)
+  maxBufferSize:10*1000*1000,  // 10MB max (was 20MB)
+  maxBufferHole:1.0,           // tolerate 1s gaps without stalling (was 0.5)
+  // Faster manifest/level loading
+  manifestLoadingTimeOut:6000, manifestLoadingMaxRetry:3, manifestLoadingRetryDelay:300,
+  levelLoadingTimeOut:6000,    levelLoadingMaxRetry:3,    levelLoadingRetryDelay:300,
+  fragLoadingTimeOut:6000,     fragLoadingMaxRetry:3,     fragLoadingRetryDelay:300,
+  // Live stream sync — start playing sooner, closer to live edge
+  liveSyncDurationCount:1,     // sync to 1 segment behind live (was 2)
+  liveMaxLatencyDurationCount:3,
+  liveBackBufferLength:4,      // only keep 4s of back buffer (was 10)
+  // ABR: start at lowest quality for fastest first frame, then climb
+  startLevel:0,                // start low, ramp up (was -1 auto which picks highest)
+  abrEwmaDefaultEstimate:500000, // assume 500kbps initially (was 1Mbps)
+  abrEwmaFastLive:3.0,         // faster ABR reaction on live
+  abrEwmaSlowLive:9.0,
   enableSoftwareAES:true,
+  // Reduce initial playlist fetch delay
+  progressive:true,
 };
 
 function stopHLS(){ if(hlsInst){ hlsInst.destroy(); hlsInst=null; } }
@@ -663,7 +763,7 @@ function tryHLS(url){
     const fin=ok=>{ if(done) return; done=true; if(!ok){ h.destroy(); resolve(false); } else { hlsInst=h; resolve(true); } };
     h.on(Hls.Events.MANIFEST_PARSED,()=>fin(true));
     h.on(Hls.Events.ERROR,(e,d)=>{ if(d.fatal){ if(d.type===Hls.ErrorTypes.NETWORK_ERROR) h.startLoad(); else fin(false); } });
-    setTimeout(()=>fin(false),10000);
+    setTimeout(()=>fin(false),6000);
     h.loadSource(url); h.attachMedia(vid);
   });
 }
@@ -678,7 +778,7 @@ function tryNative(url){
     vid.addEventListener('loadedmetadata',onOk,{once:true});
     vid.addEventListener('error',onErr,{once:true});
     vid.src=url; vid.load();
-    setTimeout(()=>fin(false),10000);
+    setTimeout(()=>fin(false),6000);
   });
 }
 
@@ -687,10 +787,7 @@ async function attempt(url,type){
     if(isSafari()||!Hls.isSupported()){ if(vid.canPlayType('application/vnd.apple.mpegurl')||vid.canPlayType('audio/mpegurl')) return tryNative(url); return false; }
     return tryHLS(url);
   }
-  // .ts streams: try hls.js first (handles raw MPEG-TS), then native
-  if(type==='mp4' && /\.ts(\?|$)/i.test(url)){
-    if(Hls.isSupported()){ const ok=await tryHLS(url); if(ok) return true; }
-  }
+  // .ts direct streams: native only (hls.js expects M3U8 manifest, not raw TS)
   return tryNative(url);
 }
 
@@ -714,8 +811,10 @@ async function playCh(ch){
   if(ch._stk){
     const directUrl = (ch._cmd||'').replace(/^(ffrt|auto)\s+/i,'').trim();
     if(directUrl.startsWith('http')){
-      ch.url = directUrl;
-      console.log('[STK] using direct cmd URL:', directUrl.slice(0,100));
+      // If custom proxy is set, prepend it to the stream URL
+      const proxyPfx = getStkProxy();
+      ch.url = proxyPfx ? proxyPfx + encodeURIComponent(directUrl) : directUrl;
+      console.log('[STK] stream URL:', ch.url.slice(0,100));
     } else {
       showLoad(true,'Getting stream link from portal…');
       const resolved = await stkCreateLink(ch);
@@ -776,6 +875,8 @@ async function playCh(ch){
       if(lvl&&currentCh===ch){ chips.innerHTML=''; if(lvl.height) addChip(lvl.height+'p','q'); if(lvl.bitrate) addChip(Math.round(lvl.bitrate/1000)+'k',''); addChip('LIVE','live'); }
       if(hlsInst.autoLevelEnabled) qs.value='-1'; else qs.value=String(data.level);
     });
+    // Apply quality preference once levels are known
+    hlsInst.on(Hls.Events.MANIFEST_PARSED,()=>{ setTimeout(()=>applyQualityPref(),100); });
     let _audioCheckStarted=false;
     hlsInst.on(Hls.Events.FRAG_LOADED,()=>{ if(!_audioCheckStarted){ _audioCheckStarted=true; startAudioCheck(ch); } });
   }
@@ -785,11 +886,10 @@ async function playCh(ch){
     await playProm;
     npdot.style.display='inline-block'; stxt.textContent=ch.name;
     const _vsb=G('vlcsbtn'); if(_vsb){ _vsb.style.display='inline-block'; _vsb.onclick=()=>openInVLC(ch.url); }
-    setTimeout(()=>startAudioCheck(ch),800);
   }catch(e){
     if(e.name==='NotAllowedError'){
       vid.muted=true; addChip('🔇 Muted','');
-      try{ await vid.play(); npdot.style.display='inline-block'; stxt.textContent=ch.name; setTimeout(()=>startAudioCheck(ch),800); }catch(e2){}
+      try{ await vid.play(); npdot.style.display='inline-block'; stxt.textContent=ch.name; }catch(e2){}
     } else if(e.name!=='AbortError'){ showErrOv('Playback error: '+e.message,'',ch); }
   }
   playProm=null;
@@ -831,20 +931,27 @@ function startAudioCheck(ch){
     return hlsInst.levels.some(l=>l.audioCodec) ? false : null;
   }
 
-  audioCheckTimer=setInterval(()=>{
+    audioCheckTimer=setInterval(()=>{
     if(currentCh!==ch){ clearInterval(audioCheckTimer); return; }
     audioCheckCount++;
+    // videoWidth > 0 always wins — confirmed video
+    if(vid.videoWidth>0){ clearInterval(audioCheckTimer); setAudioMode(ch,false); return; }
+    // HLS: use manifest height/width (reliable for 576p which omits videoCodec)
     if(hlsInst && hlsInst.currentLevel>=0){
       const v=hlsHasVideo();
       if(v===true){ clearInterval(audioCheckTimer); setAudioMode(ch,false); return; }
-      if(v===false&&audioCheckCount>=4){ clearInterval(audioCheckTimer); setAudioMode(ch,true); return; }
+      if(v===false&&audioCheckCount>=6){ clearInterval(audioCheckTimer); setAudioMode(ch,true); return; }
+      if(audioCheckCount>=50){ clearInterval(audioCheckTimer); setAudioMode(ch,false); return; }
+      return; // while HLS active, don't use native fallbacks
     }
-    if(vid.videoWidth>0){ clearInterval(audioCheckTimer); setAudioMode(ch,false); return; }
+    // Native .ts/mp4: use videoTracks API if available
     if(audioCheckCount>=6&&vid.videoTracks&&vid.audioTracks){
+      if(vid.videoTracks.length>0){ clearInterval(audioCheckTimer); setAudioMode(ch,false); return; }
       if(vid.videoTracks.length===0&&vid.audioTracks.length>0){ clearInterval(audioCheckTimer); setAudioMode(ch,true); return; }
     }
-    if(audioCheckCount>=40&&vid.readyState>=3&&!vid.paused&&vid.videoWidth===0){ clearInterval(audioCheckTimer); setAudioMode(ch,true); return; }
-    if(audioCheckCount>=50){ clearInterval(audioCheckTimer); setAudioMode(ch,false); return; }
+    // After 25s playing with no video signal — audio only
+    if(audioCheckCount>=50&&vid.readyState>=3&&!vid.paused){ clearInterval(audioCheckTimer); setAudioMode(ch,true); return; }
+    if(audioCheckCount>=60){ clearInterval(audioCheckTimer); setAudioMode(ch,false); return; }
   },500);
 }
 function addChip(txt,cls){ const c=document.createElement('span'); c.className='chip'+(cls?' '+cls:''); c.textContent=txt; chips.appendChild(c); }
@@ -948,7 +1055,10 @@ async function stkFetch(path, mac, token, onStatus){
     }catch(e){ clearTimeout(tid); return null; }
   };
 
+  const customProxy = getStkProxy();
   const tries = [
+    // Custom proxy first — user-defined, most likely to work for their network
+    ...(customProxy ? [{name:'custom-proxy', fn:()=>go(customProxy+encodeURIComponent(url), {})}] : []),
     {name:'corsproxy.io', fn:()=>go('https://corsproxy.io/?'+encodeURIComponent(url), {headers:{'x-cors-headers':JSON.stringify({Cookie:cookieVal})}})},
     {name:'direct',       fn:()=>go(url, {headers:{Cookie:cookieVal}, mode:'cors'})},
     {name:'allorigins',   fn:()=>go('https://api.allorigins.win/raw?url='+encodeURIComponent(url), {})},
@@ -1054,6 +1164,7 @@ async function connectStalker(portal, mac){
     if(!channels.length) throw new Error('Found '+allRows.length+' channels but no stream URLs could be built.');
 
     allChannels=channels; saveStk(portal,mac); selIdx=-1; renderList(); updatePeek();
+    setStkProxyDot(getStkProxy()?'ok':''); // show green dot if proxy is set
     stkStatus('✅ '+channels.length.toLocaleString()+' channels loaded','var(--ok)');
     toast('✓ '+channels.length.toLocaleString()+' channels');
     setTimeout(()=>{ G('stkstat').style.display='none'; },5000);
@@ -1099,17 +1210,18 @@ async function stkCreateLink(ch){
 }
 
 // ── UI HELPERS ────────────────────────────────────────
-function openInVLC(url){
+function openInVLC(url, chName){
   if(!url){ toast('No stream URL available'); return; }
-  const name = (currentCh ? currentCh.name.replace(/[^a-z0-9 _-]/gi,'_') : 'stream');
-  const m3u = '#EXTM3U\n#EXTINF:-1,' + (currentCh ? currentCh.name : 'Stream') + '\n' + url;
+  const displayName = chName || (currentCh ? currentCh.name : 'Stream');
+  const name = displayName.replace(/[^a-z0-9 _-]/gi,'_');
+  const m3u = '#EXTM3U\n#EXTINF:-1,' + displayName + '\n' + url;
   const blob = new Blob([m3u], {type:'audio/x-mpegurl'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = name + '.m3u';
   document.body.appendChild(a); a.click();
   document.body.removeChild(a); URL.revokeObjectURL(a.href);
-  toast('📥 ' + name + '.m3u downloaded — open with VLC');
+  toast('📥 ' + displayName + ' — open .m3u with VLC');
 }
 function showErr(m){ errbox.textContent=m; errbox.style.display='block'; clearTimeout(errbox._t); errbox._t=setTimeout(()=>errbox.style.display='none',8000); }
 const hideErr=()=>errbox.style.display='none';
@@ -1119,7 +1231,8 @@ function toast(m){ const t=G('toast'); t.textContent=m; t.classList.add('on'); c
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); b.classList.add('on');
   const t=b.dataset.tab;
-  ['pane-m3u','pane-xtream','pane-stk'].forEach(id=>{ const el=G(id); if(el) el.classList.toggle('on',id==='pane-'+t); });
+  ['pane-m3u','pane-xtream','pane-stk','pane-free'].forEach(id=>{ const el=G(id); if(el) el.classList.toggle('on',id==='pane-'+t); });
+  if(t==='free') initFreeTV();
   hideErr();
 }));
 
@@ -1133,19 +1246,12 @@ G('m3usel').addEventListener('change',e=>{ if(e.target.value){ G('m3uurl').value
 G('delbtn').addEventListener('click',()=>{ const v=G('m3usel').value; if(v){ delM3U(v); toast('Removed'); } });
 G('demobtn').addEventListener('click',()=>{ allChannels=DEMO_CHANNELS.map(c=>({...c})); selIdx=-1; renderList(); toast('✓ '+DEMO_CHANNELS.length+' demo channels'); updatePeek(); });
 G('stkbtn').addEventListener('click',()=>connectStalker(G('stkportal').value.trim(),G('stkmac').value.trim()));
+G('free-load').addEventListener('click',()=>{ const cc=G('free-country').value; if(cc) loadFreeChannels(cc); else toast('Select a country first'); });
+G('free-country').addEventListener('change',()=>{ const cc=G('free-country').value; if(cc) loadFreeChannels(cc); });
 G('stkmac').addEventListener('input',e=>{ let v=e.target.value.replace(/[^0-9a-fA-F]/g,'').toUpperCase().slice(0,12); e.target.value=(v.match(/.{1,2}/g)||[]).join(':'); });
 G('stksel').addEventListener('change',e=>{ if(e.target.value!==''){ const p=getStks()[+e.target.value]; if(p){ G('stkportal').value=p.p; G('stkmac').value=p.m; } } });
 G('stkdelbtn').addEventListener('click',()=>{ const v=G('stksel').value; if(v!==''){ delStk(+v); toast('Removed'); } });
-G('mob-menubtn').addEventListener('click',toggleSheet);
-G('mob-srchbtn').addEventListener('click',()=>{ openSheet(); setTimeout(()=>srch.focus(),360); });
-G('peek').addEventListener('click',toggleSheet);
-G('drag-handle').addEventListener('click',toggleSheet);
-backdrop.addEventListener('click',closeSheet);
 srch.addEventListener('input',()=>{ clearTimeout(searchTimer); searchTimer=setTimeout(()=>{ selIdx=-1; renderList(); },200); });
-
-let ty0=0;
-sidebar.addEventListener('touchstart',e=>{ ty0=e.touches[0].clientY; },{passive:true});
-sidebar.addEventListener('touchmove',e=>{ if(e.touches[0].clientY-ty0>70) closeSheet(); },{passive:true});
 
 document.addEventListener('keydown',e=>{
   const tag=e.target.tagName;
@@ -1165,8 +1271,9 @@ document.addEventListener('keydown',e=>{
 vid.addEventListener('waiting',()=>{
   if(!currentCh) return;
   showLoad(true,'Buffering…'); bufferStallCount++;
-  clearTimeout(bufferStallTimer); bufferStallTimer=setTimeout(()=>bufferStallCount=0,30000);
-  if(hlsInst&&bufferStallCount>=2&&hlsInst.currentLevel>0){
+  clearTimeout(bufferStallTimer); bufferStallTimer=setTimeout(()=>bufferStallCount=0,15000);
+  // Only drop quality after 4 consecutive stalls, not 2
+  if(hlsInst&&bufferStallCount>=4&&hlsInst.currentLevel>0){
     const next=hlsInst.currentLevel-1; hlsInst.currentLevel=next;
     const l=hlsInst.levels[next];
     showLoad(true,'Switching to '+(l?.height?l.height+'p':'lower')+'…');
@@ -1184,11 +1291,162 @@ vid.addEventListener('playing',()=>{
 });
 vid.addEventListener('pause',()=>G('audiobars').querySelectorAll('.abar').forEach(b=>b.style.animationPlayState='paused'));
 vid.addEventListener('resize',()=>{ if(currentCh&&vid.videoWidth>0){ clearInterval(audioCheckTimer); setAudioMode(currentCh,false); } });
-vid.addEventListener('canplay',()=>showLoad(false));
+vid.addEventListener('canplay',()=>{
+  showLoad(false);
+  if(!hlsInst && currentCh){ startAudioCheck(currentCh); }
+});
 vid.addEventListener('ended',()=>{ stxt.textContent='Ended'; npdot.style.display='none'; });
+
+// ── FREE TV BROWSER (iptv-org API) ───────────────────
+const IAPI = 'https://iptv-org.github.io/api';
+let freeCountries=[], freeInited=false, freeStreamsCache=null, freeChannelsCache=null;
+
+async function initFreeTV(){
+  if(freeInited) return;
+  freeInited=true;
+  const sel=G('free-country');
+  sel.innerHTML='<option value="">⏳ Loading…</option>';
+  try{
+    const [cRes] = await Promise.all([
+      fetch(IAPI+'/countries.json').then(r=>r.json()),
+    ]);
+    freeCountries = cRes.filter(c=>c.name).sort((a,b)=>a.name.localeCompare(b.name));
+    sel.innerHTML='<option value="">— select a country —</option>'
+      + freeCountries.map(c=>`<option value="${c.code}">${c.flag||''} ${c.name}</option>`).join('');
+    // Pre-select user country if detectable
+    try{
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+      const tzCountry={'Asia/Dubai':'AE','Asia/Kolkata':'IN','Europe/London':'GB','America/New_York':'US','Asia/Karachi':'PK','Asia/Dhaka':'BD'};
+      const cc=tzCountry[tz];
+      if(cc && freeCountries.find(x=>x.code===cc)) sel.value=cc;
+    }catch(e){}
+    G('free-status').style.display='none';
+  }catch(e){
+    sel.innerHTML='<option value="">❌ Failed to load</option>';
+  }
+}
+
+async function loadFreeChannels(cc){
+  const status=G('free-status');
+  status.style.display='block'; status.textContent='⏳ Loading channels…';
+  // Show in the main channel list area using a temporary list
+  const listEl=G('list');
+  listEl.innerHTML='<li class="spinrow"><div class="spin" style="width:24px;height:24px;border:2px solid rgba(25,118,210,.2);border-top-color:var(--accent)"></div> Loading free channels…</li>';
+
+  try{
+    // Fetch streams and channels in parallel (cache after first load)
+    if(!freeStreamsCache){
+      const [streams, channels] = await Promise.all([
+        fetch(IAPI+'/streams.json').then(r=>r.json()),
+        fetch(IAPI+'/channels.json').then(r=>r.json()),
+      ]);
+      freeStreamsCache = streams;
+      freeChannelsCache = {};
+      channels.forEach(ch=>{ freeChannelsCache[ch.id]=ch; });
+    }
+
+    // Filter streams for this country
+    const ccLower = cc.toLowerCase();
+    const countryStreams = freeStreamsCache.filter(s=>{
+      const ch = freeChannelsCache[s.channel];
+      if(!ch) return false;
+      return (ch.country===cc || (ch.broadcast_area||[]).some(a=>a==='c/'+cc));
+    });
+
+    if(!countryStreams.length){
+      listEl.innerHTML='<li class="fno">No streams found for this country</li>';
+      status.textContent='0 channels';
+      return;
+    }
+
+    // Build channel objects and group by category
+    const built = countryStreams.map(s=>{
+      const ch = freeChannelsCache[s.channel]||{};
+      return {
+        name: s.name||ch.name||s.channel,
+        url: s.url,
+        logo: ch.logo||s.channel_logo||'',
+        group: (ch.categories||['general'])[0]||'general',
+        _id: s.channel,
+        _free: true,
+      };
+    }).sort((a,b)=>a.name.localeCompare(b.name));
+
+    // Load into main channel list
+    allChannels = built; filtered = built.slice(); selIdx=-1;
+    renderList();
+    updatePeek();
+    status.textContent='✅ '+built.length+' channels';
+    toast('✓ '+built.length+' free channels loaded');
+  }catch(e){
+    listEl.innerHTML='<li class="fno">❌ Failed: '+e.message+'</li>';
+    status.textContent='Error loading';
+  }
+}
+
+// ── STALKER PROXY INPUT ──────────────────────────────
+function getStkProxy(){ return G('stkproxy')? G('stkproxy').value.trim() : ''; }
+function setStkProxyDot(state){ const d=G('proxydot'); if(d){ d.className='proxy-dot'+(state?' '+state:''); } }
+
+// Save/load proxy from localStorage
+try{ const sp=localStorage.getItem('stk_proxy'); if(sp && G('stkproxy')) G('stkproxy').value=sp; }catch(e){}
+
+if(G('stkproxy')){
+  G('stkproxy').addEventListener('input',()=>{
+    stkProxy=getStkProxy();
+    setStkProxyDot('');
+    try{ localStorage.setItem('stk_proxy', stkProxy); }catch(e){}
+  });
+}
+if(G('proxyclr')){
+  G('proxyclr').addEventListener('click',()=>{
+    G('stkproxy').value=''; stkProxy=''; setStkProxyDot('');
+    try{ localStorage.removeItem('stk_proxy'); }catch(e){}
+    toast('Proxy cleared');
+  });
+}
+
+// ── SETTINGS BAR ─────────────────────────────────────
+G('qseg').querySelectorAll('button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    G('qseg').querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    qualityPref=btn.dataset.q;
+    // If currently playing, apply immediately
+    if(hlsInst){
+      applyQualityPref();
+      toast('Quality: '+qualityPref.charAt(0).toUpperCase()+qualityPref.slice(1));
+    }
+  });
+});
+
+G('vlctoggle').addEventListener('click',()=>{
+  vlcMode=!vlcMode;
+  G('vlctoggle').classList.toggle('on',vlcMode);
+  toast(vlcMode?'VLC Mode ON — channels open in VLC':'VLC Mode OFF — playing in browser');
+});
+
+function applyQualityPref(){
+  if(!hlsInst||!hlsInst.levels||!hlsInst.levels.length) return;
+  const n=hlsInst.levels.length;
+  if(qualityPref==='low'){
+    hlsInst.currentLevel=0;             // lock to lowest
+    hlsInst.autoLevelEnabled=false;
+  } else if(qualityPref==='high'){
+    hlsInst.currentLevel=n-1;           // lock to highest
+    hlsInst.autoLevelEnabled=false;
+  } else {
+    hlsInst.currentLevel=-1;            // full ABR auto
+    hlsInst.autoLevelEnabled=true;
+  }
+  const qs=G('qualsel');
+  if(qs) qs.value = qualityPref==='auto'?'-1': qualityPref==='low'?'0':String(n-1);
+}
 
 // ── INIT ──────────────────────────────────────────────
 renderM3USel(); renderStkSel();
+// Load saved proxy value
+try{ stkProxy=localStorage.getItem('stk_proxy')||''; if(stkProxy&&G('stkproxy')){ G('stkproxy').value=stkProxy; setStkProxyDot('ok'); } }catch(e){}
 G('m3uurl').value=DEFAULT_M3U;
 updatePeek();
 
